@@ -78,6 +78,8 @@ export default function MedicalAppointment() {
   const [errors, setErrors] = useState<Errors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<{ id: string; date: string; time: string; phone: string } | null>(null);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [privacyError, setPrivacyError] = useState<string | undefined>();
 
   // Minimum date allowed is tomorrow (same-day booking disallowed)
   const tomorrowStr = useMemo(() => {
@@ -125,8 +127,14 @@ export default function MedicalAppointment() {
     if (!form.reason) next.reason = "Please choose a healthcare service.";
     if (!idFile) next.idPhoto = "PhilSys or Barangay ID photo is required for residency verification.";
 
+    if (!privacyConsent) {
+      setPrivacyError("You must agree to the Data Privacy Act consent before submitting.");
+    } else {
+      setPrivacyError(undefined);
+    }
+
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return Object.keys(next).length === 0 && privacyConsent;
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -504,6 +512,33 @@ export default function MedicalAppointment() {
                   <span>
                     Ang inyong request ay dadaan sa 24-hour admin triage. Matatanggap ang Queue Number via SMS oras na kumpirmahin ng barangay.
                   </span>
+                </div>
+
+                {/* DATA PRIVACY ACT CONSENT */}
+                <div className={`rounded-xl border p-4 ${privacyError ? "border-red-400 bg-red-50/60 dark:bg-red-950/20" : "border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/5"}`}>
+                  <p className="mb-2 text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-white/80">
+                    Data Privacy Act of 2012 (RA 10173) — Consent
+                  </p>
+                  <p className="mb-3 text-[11px] text-slate-600 leading-relaxed dark:text-white/60">
+                    Alinsunod sa <strong>Republic Act No. 10173</strong> (Data Privacy Act of 2012), ang inyong personal na impormasyon — kasama ang pangalan, tirahan, numero ng telepono, at larawan ng ID — ay kokoltahin at gagamitin <strong>nang eksklusibo para sa pagpoproseso ng inyong medikal na appointment</strong> sa Barangay Health Center. Hindi ito ipagbabahagi sa anumang third party maliban kung kinakailangan ng batas o para sa direktang paghahatid ng serbisyong pangkalusugan. Mayroon kayong karapatang ma-access, iwasto, o burahin ang inyong datos sa pamamagitan ng pakikipag-ugnayan sa Health Desk Administrator.
+                  </p>
+                  <label className="flex cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={privacyConsent}
+                      onChange={(e) => {
+                        setPrivacyConsent(e.target.checked);
+                        if (e.target.checked) setPrivacyError(undefined);
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
+                    />
+                    <span className="text-[11px] font-semibold text-slate-800 dark:text-white/80 leading-snug">
+                      Naiintindihan ko at pumapayag ako sa pagkolekta at paggamit ng aking personal na impormasyon alinsunod sa Data Privacy Act of 2012. <span className="text-red-600">*</span>
+                    </span>
+                  </label>
+                  {privacyError && (
+                    <p className="mt-2 text-[11px] font-semibold text-red-600">{privacyError}</p>
+                  )}
                 </div>
 
                 <Button
