@@ -517,10 +517,10 @@ export default function MedicalAppointment() {
                 {/* DATA PRIVACY ACT CONSENT */}
                 <div className={`rounded-xl border p-4 ${privacyError ? "border-red-400 bg-red-50/60 dark:bg-red-950/20" : "border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/5"}`}>
                   <p className="mb-2 text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-white/80">
-                    Data Privacy Act of 2012 (RA 10173) — Consent
+                    Data Privacy Act of 2012 (RA 10173) - Consent
                   </p>
                   <p className="mb-3 text-[11px] text-slate-600 leading-relaxed dark:text-white/60">
-                    Alinsunod sa <strong>Republic Act No. 10173</strong> (Data Privacy Act of 2012), ang inyong personal na impormasyon — kasama ang pangalan, tirahan, numero ng telepono, at larawan ng ID — ay kokoltahin at gagamitin <strong>nang eksklusibo para sa pagpoproseso ng inyong medikal na appointment</strong> sa Barangay Health Center. Hindi ito ipagbabahagi sa anumang third party maliban kung kinakailangan ng batas o para sa direktang paghahatid ng serbisyong pangkalusugan. Mayroon kayong karapatang ma-access, iwasto, o burahin ang inyong datos sa pamamagitan ng pakikipag-ugnayan sa Health Desk Administrator.
+                    Alinsunod sa <strong>Republic Act No. 10173</strong> (Data Privacy Act of 2012), ang inyong personal na impormasyon kasama ang pangalan, tirahan, numero ng telepono, at larawan ng ID  ay kokoltahin at gagamitin <strong>nang eksklusibo para sa pagpoproseso ng inyong medikal na appointment</strong> sa Barangay Health Center. Hindi ito ipagbabahagi sa anumang third party maliban kung kinakailangan ng batas o para sa direktang paghahatid ng serbisyong pangkalusugan. Mayroon kayong karapatang ma-access, iwasto, o burahin ang inyong datos sa pamamagitan ng pakikipag-ugnayan sa Health Desk Administrator.
                   </p>
                   <label className="flex cursor-pointer items-start gap-3">
                     <input
